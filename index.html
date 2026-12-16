@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stipt Offertevolger – elke offerte opgevolgd</title>
+<meta name="description" content="Offertevolger van Stipt volgt je offertes automatisch op, helpt je antwoorden als de klant reageert en laat klanten met één klik akkoord geven. Schrijf je in voor vroege toegang.">
+<meta name="claude:search" content="Landingspagina voor Offertevolger van Stipt, een dienst die offertes opvolgt per mail of WhatsApp, helpt antwoorden op reacties van klanten en akkoord met één klik biedt. Bezoekers lezen hoe het werkt en schrijven zich in op de wachtlijst via een formulier met vragen over hun huidige werkwijze. IJsblauwe pagina met donkerblauwe tekst, roze accent en een mock-up van een offerte-overzicht; een SaaS-startpagina met waitlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f2f7);--soft:light-dark(#3d5a66,#9fbcc7);--card:light-dark(#fff,#0c3242);--line:light-dark(#b9dbe6,#1b4a5c);--deep:#06222e;--pink:#ff2e7e;--ok:light-dark(#0b7a55,#5fd6a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.4vw,58px);letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.015em}
+h3{font-size:20px;font-weight:500}
+p{margin:0}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:24px;height:64px}
+.logo{font-size:24px;display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--pink);display:inline-block}
+nav .links{margin-left:auto;display:flex;gap:22px;align-items:center}
+nav .links a{text-decoration:none;font-weight:500;font-size:15px}
+@media(max-width:700px){nav .links a:not(.btn){display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--pink);color:#fff!important;font-weight:600;text-decoration:none;border:0;font:600 16px Inter,sans-serif;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(48px,7vw,96px)}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);margin:22px 0 30px;max-width:34em}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero .cta span{color:var(--soft);font-size:15px}
+
+/* product mock */
+.app{background:var(--card);border-radius:18px;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(6,34,46,.45);overflow:hidden}
+.app header{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:600}
+.app header small{margin-left:auto;color:var(--soft);font-weight:500}
+.dots{display:flex;gap:6px}.dots b{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row b{display:block;font-weight:600}
+.row small{color:var(--soft);font-size:13px}
+.track{display:flex;align-items:center;gap:0}
+.track span{flex:1;height:3px;background:var(--line)}
+.track i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:var(--card);flex:none}
+.track i.d{background:var(--ink);border-color:var(--ink)}
+.track i.n{border-color:var(--pink)}
+.track span.d{background:var(--ink)}
+.tag{font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.t-wait{background:color-mix(in srgb,var(--pink) 14%,transparent);color:var(--pink)}
+.t-yes{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.t-open{background:var(--bg);color:var(--soft)}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) auto}.row .track{grid-column:1/-1;order:3}}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.reply{background:var(--bg);margin:0 14px 14px;border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.reply small{color:var(--soft);font-size:13px;font-weight:600}
+.reply q{font-style:italic}
+.ai{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px;font-weight:500}
+.mini{margin-left:auto;font:600 13px Inter,sans-serif;border:0;border-radius:999px;padding:6px 14px;background:var(--ink);color:var(--bg);cursor:default}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:520px){.checks{grid-template-columns:minmax(0,1fr)}}
+.checks label{display:flex;align-items:center;gap:10px;font-weight:500;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
+.checks input{width:20px;height:20px;min-height:0;accent-color:var(--pink);flex:none}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-weight:600;font-size:14px;padding:0;margin-bottom:6px}
+textarea{font:16px/1.5 Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-height:88px;resize:vertical}
+textarea:focus{border-color:var(--pink);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 25%,transparent)}
+
+/* bands */
+section{padding:clamp(56px,8vw,104px) 0}
+.dark{background:var(--deep);color:#e3f2f7}
+.dark .sub{color:#9fbcc7}
+.sub{color:var(--soft);font-size:18px;max-width:40em;margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:48px}
+@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{border-top:3px solid #1b4a5c;padding-top:20px}
+.step .day{font:700 clamp(40px,5vw,56px)/1 "Space Grotesk",sans-serif;color:var(--pink)}
+.step h3{margin:14px 0 8px;color:#fff}
+.step p{color:#9fbcc7}
+
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:44px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+@media(max-width:980px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.feats{grid-template-columns:minmax(0,1fr)}}
+.feat .k{display:inline-block;font:700 14px "Space Grotesk",sans-serif;color:var(--pink);margin-bottom:10px}
+.feat{background:var(--card);padding:clamp(22px,3vw,34px)}
+.feat h3{margin-bottom:8px}
+.feat p{color:var(--soft)}
+
+/* waitlist */
+#wachtlijst{background:var(--pink);color:#fff}
+#wachtlijst .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:900px){#wachtlijst .w{grid-template-columns:minmax(0,1fr)}}
+#wachtlijst .sub{color:#fff;opacity:.92}
+#wachtlijst ul{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-weight:500}
+#wachtlijst li::before{content:"✓";margin-right:10px;font-weight:700}
+form,.done{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(22px,3vw,34px);display:grid;gap:16px;box-shadow:0 30px 60px -30px rgba(6,34,46,.5)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+input:focus,select:focus{border-color:var(--pink);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 25%,transparent)}
+form .btn{width:100%;min-height:52px;font-size:17px;background:var(--deep)}
+:root[data-theme=dark] form .btn{background:var(--pink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) form .btn{background:var(--pink)}}
+form .btn:disabled{opacity:.6;cursor:wait}
+.msg{font-size:14px;color:var(--soft);min-height:1.2em}
+.msg.err{color:#c0134f}
+.done h3{font-size:26px;font-weight:700}
+.done p{color:var(--soft)}
+[hidden]{display:none!important}
+
+/* faq */
+.faq{margin-top:36px;display:grid;gap:0;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 0;font:500 19px "Space Grotesk",sans-serif;display:flex;justify-content:space-between;gap:16px;min-height:44px}
+summary::after{content:"+";color:var(--pink);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 22px;color:var(--soft);max-width:46em}
+
+footer{background:var(--deep);color:#9fbcc7;padding:40px 0;font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+footer .logo{color:#fff;font-size:20px}
+footer .r{margin-left:auto}
+</style>
+</head>
+<body>
+
+<nav><div class="w">
+  <a class="logo" href="#top"><i></i>Stipt</a>
+  <div class="links">
+    <a href="#hoe">Hoe het werkt</a>
+    <a href="#functies">Functies</a>
+    <a href="#vragen">Vragen</a>
+    <a class="btn" href="#wachtlijst">Op de wachtlijst</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="w">
+  <div>
+    <h1>Van offerte naar opdracht, zonder achter je klanten aan te hoeven.</h1>
+    <p class="lead">Offertevolger van Stipt volgt elke offerte op, per mail of WhatsApp. Reageert je klant, dan herkent Stipt wat hij bedoelt en zet het je antwoord klaar. En met één klik kan je klant direct akkoord geven.</p>
+    <div class="cta">
+      <a class="btn" href="#wachtlijst">Zet me op de wachtlijst</a>
+      <span>Gratis vroege toegang, geen creditcard.</span>
+    </div>
+  </div>
+  <div>
+    <div class="app" aria-label="Voorbeeld van het Offertevolger-overzicht">
+      <header><span class="dots"><b></b><b></b><b></b></span>Openstaande offertes<small>Dag 3 · 7 · 14</small></header>
+      <div id="rows"></div>
+      <div class="reply">
+        <small>Reactie van Bakkerij Mulder</small>
+        <q>Ziet er goed uit. Kunnen we het onderhoud ook per kwartaal betalen?</q>
+        <div class="ai"><span class="tag t-wait">Vraag over betaling</span><span>Concept-antwoord staat klaar</span><button type="button" class="mini" tabindex="-1">Bekijk</button></div>
+      </div>
+    </div>
+    <p class="note">Voorbeeldgegevens ter illustratie.</p>
+  </div>
+</div></header>
+
+<section class="dark" id="hoe"><div class="w">
+  <h2>Jij verstuurt de offerte. Stipt zorgt dat er een opdracht van komt.</h2>
+  <p class="sub">Eenmalig ingesteld, daarna loopt het vanzelf: in jouw toon, vanaf jouw adres. Jij beslist altijd wat er verstuurd wordt.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section id="functies"><div class="w">
+  <h2>Alles tussen "offerte verstuurd" en "opdracht binnen".</h2>
+  <p class="sub">Herinneringen sturen kan elk pakket. Stipt helpt je ook op het moment dat het er echt toe doet: als je klant reageert.</p>
+  <div class="feats" id="feats"></div>
+</div></section>
+
+<section id="wachtlijst"><div class="w">
+  <div>
+    <h2>Wees er als eerste bij.</h2>
+    <p class="sub">We openen Offertevolger in kleine groepen. Schrijf je in en we nemen persoonlijk contact op zodra jouw plek klaarstaat.</p>
+    <ul>
+      <li>Vroege toegang voordat we breed lanceren</li>
+      <li>Samen met ons je eerste opvolgreeks instellen</li>
+      <li>Invloed op wat we als volgende bouwen</li>
+    </ul>
+  </div>
+  <div>
+    <form id="f" novalidate style="position:relative">
+      <div class="two">
+        <label>Naam<input id="naam" name="naam" autocomplete="name" required></label>
+        <label>Bedrijf<input id="bedrijf" name="bedrijf" autocomplete="organization"></label>
+      </div>
+      <label>Zakelijk e-mailadres<input id="email" name="email" type="email" autocomplete="email" required></label>
+      <label>Waarin maak je nu je offertes?<input id="pakket" name="pakket" placeholder="Bijv. Word, Moneybird, Gripp"></label>
+      <div class="two">
+        <label>Branche<select id="branche" name="branche">
+          <option value="">Kies…</option><option>Bouw en installatie</option><option>Zakelijke dienstverlening</option><option>Marketing en creatief</option><option>IT en software</option><option>Groothandel</option><option>Evenementen</option><option>Anders</option>
+        </select></label>
+        <label>Offertes per maand<select id="aantal" name="aantal">
+          <option value="">Kies…</option><option>Minder dan 10</option><option>10 tot 50</option><option>50 tot 200</option><option>Meer dan 200</option>
+        </select></label>
+      </div>
+      <fieldset>
+        <legend>Wat zou jou het meest helpen? (meerdere mogelijk)</legend>
+        <div class="checks" id="wensen"></div>
+      </fieldset>
+      <label>Wat gebeurt er nu meestal nadat je een offerte hebt verstuurd?<textarea id="nu" name="nu" placeholder="Bijv. ik bel na een week, als ik eraan denk"></textarea></label>
+      <input id="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+      <button class="btn" id="go" type="submit">Zet me op de wachtlijst</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+    <div class="done" id="done" hidden>
+      <h3>Je staat op de lijst.</h3>
+      <p id="doneTxt">We laten van ons horen zodra jouw plek klaarstaat.</p>
+      <button class="btn" id="edit" type="button" style="background:var(--deep)">Nog iemand aanmelden</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="vragen"><div class="w">
+  <h2>Veelgestelde vragen</h2>
+  <div class="faq" id="faq"></div>
+</div></section>
+
+<footer><div class="w">
+  <span class="logo"><i></i>Stipt</span>
+  <span>Offertevolger: elke offerte opgevolgd.</span>
+  <span class="r">© 2026 Stipt</span>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=i=>document.getElementById(i);
+
+const rows=[
+  ["Renovatie badkamer","Fam. de Vries · € 8.450",[1,1,0],"Akkoord getekend","t-yes"],
+  ["Onderhoudscontract","Bakkerij Mulder · € 2.100",[1,1,0],"Vraag gesteld","t-wait"],
+  ["Zonnepanelen 14 st.","J. Peeters · € 11.200",[1,2,0],"3× bekeken · bel nu","t-wait"],
+  ["Nieuwe website","Studio Kade · € 5.900",[2,0,0],"Herinnering op dag 3","t-open"],
+];
+$('rows').innerHTML=rows.map(([t,s,tr,tag,c])=>`<div class="row"><div><b>${t}</b><small>${s}</small></div><div class="track">${tr.map((x,i)=>`${i?`<span class="${x===1?'d':''}"></span>`:''}<i class="${x===1?'d':x===2?'n':''}"></i>`).join('')}</div><span class="tag ${c}">${tag}</span></div>`).join('');
+
+const steps=[
+  ["1","Verstuur zoals altijd","Koppel je mailbox of je offertepakket. Elke offerte die je verstuurt komt vanzelf in je overzicht."],
+  ["2","Stipt volgt op","Op de dagen die jij kiest gaat er een persoonlijke herinnering, per mail of WhatsApp, met een knop waarmee je klant direct akkoord geeft."],
+  ["3","Stipt helpt bij het antwoord","Reageert je klant? De herinneringen stoppen. Stipt herkent of het een ja, een vraag, een prijsbezwaar of een 'later' is en zet je antwoord klaar."],
+];
+$('steps').innerHTML=steps.map(([d,h,p])=>`<div class="step"><div class="day">${d}</div><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const feats=[
+  ["Na de reactie","Antwoordhulp","Stipt leest mee met reacties op je offertes, herkent wat je klant bedoelt en stelt een antwoord of volgende stap voor. Jij past aan en verstuurt."],
+  ["Afsluiten","Akkoord met één klik","Elke offerte en herinnering heeft een akkoordknop. Je klant tekent digitaal, jij krijgt direct bericht."],
+  ["Timing","Melding als je offerte bekeken wordt","Bekijkt je klant de offerte opnieuw? Dan is het het juiste moment om even te bellen. Stipt laat het je weten."],
+  ["Opvolgen","Per mail of WhatsApp","Herinneringen vanaf je eigen adres of nummer, in je eigen woorden. Geen nieuwsbrief, geen no-reply."],
+  ["Inzicht","Weet waarom je wint en verliest","Hoeveel offertes worden een opdracht, hoe lang duurt het en waarom haken klanten af? Handig bij je volgende prijs."],
+  ["Overzicht","Alles op één plek","Alle open offertes, wat ze waard zijn en wat de volgende stap is. Werkt naast het pakket waarin je nu al offertes maakt."],
+];
+$('feats').innerHTML=feats.map(([k,h,p])=>`<div class="feat"><span class="k">${k}</span><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const wensen=["Antwoordhulp na een reactie","Akkoord met één klik","Melding als offerte bekeken is","Opvolgen via WhatsApp","Inzicht in gewonnen en verloren","Koppeling met mijn pakket"];
+$('wensen').innerHTML=wensen.map((w,i)=>`<label><input type="checkbox" id="wens${i}" value="${w}">${w}</label>`).join('');
+
+const faq=[
+  ["Wanneer gaat Offertevolger live?","We laten mensen van de wachtlijst in kleine groepen toe. Je hoort persoonlijk van ons wanneer jouw plek klaarstaat."],
+  ["Werkt het met mijn huidige offertesoftware?","Het doel is dat je niets hoeft te veranderen: je verstuurt offertes zoals je gewend bent en Offertevolger pikt ze op. Vertel ons bij aanmelding waarin je nu offertes maakt, dan houden we daar rekening mee bij de koppelingen."],
+  ["Verstuurt Stipt zelf antwoorden aan mijn klanten?","Nee. Stipt zet een concept-antwoord voor je klaar, maar jij beslist wat er verstuurd wordt. Alleen de herinneringen die jij hebt ingesteld gaan automatisch."],
+  ["Hoe verschilt dit van herinneringen in mijn CRM?","Een herinnering sturen kan veel software. Stipt helpt ook daarna: het herkent wat je klant terugschrijft, helpt je met het antwoord en laat je klant direct akkoord geven."],
+  ["Wat kost het?","De prijzen maken we bekend voor de lancering. Mensen op de wachtlijst krijgen eerst toegang en horen de prijs als eersten."],
+  ["Wat doen jullie met mijn gegevens?","We gebruiken je aanmelding alleen om contact met je op te nemen over Offertevolger. Je kunt je op elk moment laten verwijderen."],
+];
+$('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* waitlist */
+const f=$('f'),msg=$('msg'),go=$('go'),done=$('done');
+const ids=['naam','bedrijf','email','pakket','branche','aantal','nu'];
+const boxes=()=>[...document.querySelectorAll('#wensen input')];
+const say=(t,err)=>{msg.textContent=t;msg.className='msg'+(err?' err':'')};
+const showDone=d=>{f.hidden=true;done.hidden=false;$('doneTxt').textContent=`Bedankt${d.naam?', '+d.naam.split(' ')[0]:''}. We mailen je op ${d.email} zodra jouw plek klaarstaat.`};
+$('edit').onclick=()=>{try{localStorage.removeItem('stipt-wl')}catch(e){}done.hidden=true;f.hidden=false;$('naam').focus()};
+const ENDPOINT='https://formsubmit.co/ajax/stiptoffertevolger@gmail.com';
+let sent=null;try{sent=JSON.parse(localStorage.getItem('stipt-wl'))}catch(e){}
+if(sent?.email)showDone(sent);
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=Object.fromEntries(ids.map(i=>[i,$(i).value.trim()]));
+  v.wensen=boxes().filter(b=>b.checked).map(b=>b.value);
+  if(!v.naam){say('Vul je naam in.',1);$('naam').focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){say('Vul een geldig e-mailadres in.',1);$('email').focus();return}
+  if($('hp').value)return;
+  go.disabled=true;say('Bezig met aanmelden…');
+  try{
+    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Nieuwe aanmelding wachtlijst: '+(v.bedrijf||v.naam),_template:'table',_captcha:'false',Naam:v.naam,Bedrijf:v.bedrijf,'E-mail':v.email,Pakket:v.pakket,Branche:v.branche,'Offertes per maand':v.aantal,Wensen:v.wensen.join(', '),'Werkwijze nu':v.nu,_replyto:v.email})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)==='false')throw 0;
+    try{localStorage.setItem('stipt-wl',JSON.stringify({naam:v.naam,email:v.email}))}catch(e){}
+    say('');f.reset();showDone(v);
+  }catch(err){say('Aanmelden is niet gelukt. Probeer het zo nog eens.',1)}
+  finally{go.disabled=false}
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
