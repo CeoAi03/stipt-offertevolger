@@ -295,12 +295,14 @@ f.addEventListener('submit',async e=>{
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){say('Vul een geldig e-mailadres in.',1);$('email').focus();return}
   if($('hp').value)return;
   go.disabled=true;say('Bezig met aanmelden…');
+  const body=JSON.stringify({_subject:'Nieuwe aanmelding wachtlijst: '+(v.bedrijf||v.naam),_template:'table',_captcha:'false',Naam:v.naam,Bedrijf:v.bedrijf,'E-mail':v.email,Pakket:v.pakket,Branche:v.branche,'Offertes per maand':v.aantal,Wensen:v.wensen.join(', '),'Werkwijze nu':v.nu,_replyto:v.email});
+  const ok=()=>{try{localStorage.setItem('stipt-wl',JSON.stringify({naam:v.naam,email:v.email}))}catch(e){}say('');f.reset();showDone(v)};
   try{
-    const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Nieuwe aanmelding wachtlijst: '+(v.bedrijf||v.naam),_template:'table',_captcha:'false',Naam:v.naam,Bedrijf:v.bedrijf,'E-mail':v.email,Pakket:v.pakket,Branche:v.branche,'Offertes per maand':v.aantal,Wensen:v.wensen.join(', '),'Werkwijze nu':v.nu,_replyto:v.email})});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)==='false')throw 0;
-    try{localStorage.setItem('stipt-wl',JSON.stringify({naam:v.naam,email:v.email}))}catch(e){}
-    say('');f.reset();showDone(v);
+    /* keepalive: het verzoek loopt door, ook als de bezoeker de pagina sluit */
+    const req=fetch(ENDPOINT,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok||String(j.success)==='false')throw 0;return 'ok'});
+    const res=await Promise.race([req,new Promise(r=>setTimeout(()=>r('slow'),5000))]);
+    ok();
+    if(res==='slow')req.catch(()=>{done.hidden=true;f.hidden=false;try{localStorage.removeItem('stipt-wl')}catch(e){}say('Aanmelden is toch niet gelukt. Probeer het nog eens.',1)});
   }catch(err){say('Aanmelden is niet gelukt. Probeer het zo nog eens.',1)}
   finally{go.disabled=false}
 });
