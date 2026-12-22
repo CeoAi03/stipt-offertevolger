@@ -131,6 +131,7 @@ footer{background:var(--deep);color:#9fbcc7;padding:40px 0;font-size:14px}
 footer .w{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
 footer .logo{color:#fff;font-size:20px}
 footer .r{margin-left:auto}
+footer a{color:#fff;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -231,6 +232,7 @@ footer .r{margin-left:auto}
 <footer><div class="w">
   <span class="logo"><i></i>Stipt</span>
   <span>Offertevolger: elke offerte opgevolgd.</span>
+  <a href="mailto:info@stiptpro.nl">info@stiptpro.nl</a>
   <span class="r">© 2026 Stipt</span>
 </div></footer>
 
@@ -273,7 +275,8 @@ const faq=[
   ["Verstuurt Stipt zelf antwoorden aan mijn klanten?","Nee. Stipt zet een concept-antwoord voor je klaar, maar jij beslist wat er verstuurd wordt. Alleen de herinneringen die jij hebt ingesteld gaan automatisch."],
   ["Hoe verschilt dit van herinneringen in mijn CRM?","Een herinnering sturen kan veel software. Stipt helpt ook daarna: het herkent wat je klant terugschrijft, helpt je met het antwoord en laat je klant direct akkoord geven."],
   ["Wat kost het?","De prijzen maken we bekend voor de lancering. Mensen op de wachtlijst krijgen eerst toegang en horen de prijs als eersten."],
-  ["Wat doen jullie met mijn gegevens?","We gebruiken je aanmelding alleen om contact met je op te nemen over Offertevolger. Je kunt je op elk moment laten verwijderen."],
+  ["Hoe neem ik contact met jullie op?","Mail naar info@stiptpro.nl, dan nemen we zo snel mogelijk contact met je op."],
+  ["Wat doen jullie met mijn gegevens?","We gebruiken je aanmelding alleen om contact met je op te nemen over Offertevolger. Je kunt je op elk moment laten verwijderen. Mail daarvoor naar info@stiptpro.nl."],
 ];
 $('faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
